@@ -65,6 +65,8 @@ open PoissonGeneric
 #print axioms MeanDerivation.I_liePoisson_self
 #print axioms MeanDerivation.pencil_self
 #print axioms MeanDerivation.pencil_one
+#print axioms MeanDerivation.pencil_total_derivative
+#print axioms MeanDerivation.I_pencil_of_primitive
 #print axioms MeanDerivation.pencil_reversible_field
 #print axioms MeanDerivation.liePoisson_sq_inv
 #print axioms MeanDerivation.pencil_eq_shift
