@@ -54,31 +54,3 @@ jobs:
               sys.exit(1)
           print(f"::notice title=Axiom audit::{n_theorems} theorems checked; axioms used: {', '.join(sorted(used)) or 'none'}")
           PY
-
-      - name: "Development: check all files in one pass and report"
-        if: always()
-        working-directory: lean
-        run: |
-          {
-            echo "import Mathlib"
-            for f in Pairing Operators ConstantPoisson Laws Casimir Friction DiscreteGradient Model Symmetry Pencil EnergyBound Representability; do
-              grep -v '^import ' "PoissonGeneric/$f.lean"
-            done
-          } > All.lean
-          lake env lean All.lean > all.log 2>&1 || true
-          # negative control: a false statement and a sorry must both be reported
-          printf 'import Mathlib\nexample : (1 : ℝ) = 2 := by norm_num\ntheorem negctl : (2 : ℝ) + 2 = 5 := by sorry\n#print axioms negctl\n' > Neg.lean
-          echo "=== negative control ===" >> all.log
-          lake env lean Neg.lean >> all.log 2>&1 && echo "neg exit=0" >> all.log || echo "neg exit=nonzero" >> all.log
-          wc -c all.log
-          python3 - <<'PY'
-          data = open("all.log", encoding="utf-8", errors="replace").read()
-          if not data.strip():
-              data = "(no output: all files elaborate without messages)"
-          n = 3000
-          chunks = [data[i:i + n] for i in range(0, len(data), n)]
-          levels = ["error"] * 10 + ["warning"] * 10 + ["notice"] * 9
-          for k, (lvl, c) in enumerate(zip(levels, chunks)):
-              c = c.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-              print(f"::{lvl} title=devlog {k + 1:02d} of {len(chunks):02d}::{c}")
-          PY
