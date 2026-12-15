@@ -1,0 +1,80 @@
+name: Lean proofs
+
+on:
+  push:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    paths:
+      - "lean/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the proofs (Lean 4 + Mathlib)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+
+      - name: Axiom audit
+        working-directory: lean
+        run: |
+          set -euo pipefail
+          if grep -rnE '\b(sorry|admit|native_decide)\b|^\s*axiom\b' PoissonGeneric PoissonGeneric.lean; then
+            echo "::error::found sorry, admit, native_decide or an axiom declaration in the sources"
+            exit 1
+          fi
+          lake env lean Audit.lean | tee audit.txt
+          python3 - <<'PY'
+          import re, sys
+          text = open("audit.txt", encoding="utf-8").read()
+          flat = " ".join(text.split())
+          n_theorems = len(re.findall(r"depends on axioms|does not depend on any axioms", flat))
+          used = set()
+          for group in re.findall(r"depends on axioms: \[([^\]]*)\]", flat):
+              used.update(a.strip() for a in group.split(",") if a.strip())
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          extra = sorted(used - allowed)
+          print(f"{n_theorems} theorems audited; axioms used: {sorted(used)}")
+          if n_theorems == 0:
+              print("::error::the audit printed nothing")
+              sys.exit(1)
+          if extra:
+              print(f"::error::non-standard axioms: {extra}")
+              sys.exit(1)
+          print(f"::notice title=Axiom audit::{n_theorems} theorems checked; axioms used: {', '.join(sorted(used)) or 'none'}")
+          PY
+
+      - name: "Development: check all files in one pass and report"
+        if: always()
+        working-directory: lean
+        run: |
+          {
+            echo "import Mathlib"
+            for f in Pairing Operators Laws Casimir Friction DiscreteGradient Model Pencil EnergyBound; do
+              grep -v '^import ' "PoissonGeneric/$f.lean"
+            done
+          } > All.lean
+          lake env lean All.lean > all.log 2>&1 || true
+          wc -c all.log
+          python3 - <<'PY'
+          data = open("all.log", encoding="utf-8", errors="replace").read()
+          if not data.strip():
+              data = "(no output: all files elaborate without messages)"
+          n = 3000
+          chunks = [data[i:i + n] for i in range(0, len(data), n)]
+          levels = ["error"] * 10 + ["warning"] * 10 + ["notice"] * 9
+          for k, (lvl, c) in enumerate(zip(levels, chunks)):
+              c = c.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              print(f"::{lvl} title=devlog {k + 1:02d} of {len(chunks):02d}::{c}")
+          PY
