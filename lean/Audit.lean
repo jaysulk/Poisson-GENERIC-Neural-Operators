@@ -16,6 +16,10 @@ open PoissonGeneric
 #print axioms waveOp_skew
 #print axioms mulOp_symm
 
+-- Constant skew operators
+#print axioms bracket_variation
+#print axioms jacobi_of_constant_skew
+
 -- Casimir entropy
 #print axioms blockDiag_casimir
 #print axioms blockDiag_skew
@@ -49,6 +53,7 @@ open PoissonGeneric
 #print axioms discrete_laws
 #print axioms discrete_entropy_nondecreasing
 #print axioms discrete_laws_model
+#print axioms discrete_trajectory
 
 -- The pencil in the continuum
 #print axioms MeanDerivation.I_mul_D
@@ -59,6 +64,9 @@ open PoissonGeneric
 #print axioms MeanDerivation.I_liePoisson_of_primitive
 #print axioms MeanDerivation.I_liePoisson_self
 #print axioms MeanDerivation.pencil_self
+#print axioms MeanDerivation.pencil_one
+#print axioms MeanDerivation.pencil_reversible_field
+#print axioms MeanDerivation.liePoisson_sq_inv
 #print axioms MeanDerivation.pencil_eq_shift
 #print axioms MeanDerivation.wb_jacobi
 #print axioms MeanDerivation.bracket_eq
@@ -67,8 +75,27 @@ open PoissonGeneric
 
 -- Bounded mechanical energy
 #print axioms mech_plus_potential_le
+#print axioms mech_le_of_potential_ge
 #print axioms coercive_bound
 #print axioms root_bound
 #print axioms bounded_mechanical_energy
 #print axioms abs_mean_le_sqrt_mean_sq
 #print axioms potential_lower_bound
+
+-- Representability
+#print axioms projOff_of_ip_eq_zero
+#print axioms projOff_smul_self
+#print axioms heat_column_orthogonal
+#print axioms wave_column_orthogonal
+#print axioms column_parallel
+#print axioms MeanDerivation.heat_adjoint
+#print axioms MeanDerivation.heat_degenerate
+#print axioms MeanDerivation.heat_entropy_production
+#print axioms wave_degenerate
+#print axioms wave_entropy_production
+#print axioms heat_admissible
+
+-- Linear-algebra steps for the reflection and pullback propositions
+#print axioms friction_conj
+#print axioms irreversible_field_even
+#print axioms pullback_casimir_iff

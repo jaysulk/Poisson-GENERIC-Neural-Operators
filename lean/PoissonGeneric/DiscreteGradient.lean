@@ -91,6 +91,16 @@ theorem discrete_entropy_nondecreasing {L : V →ₗ[ℝ] V} {A : W →ₗ[ℝ] 
   have hnn : 0 ≤ dt * ip (At dS) (At dS) := mul_nonneg hdt (ip_self_nonneg (At dS))
   linarith
 
+/-- Along a sequence of steps each of which conserves the energy and does not decrease the
+entropy, the energy stays at its initial value and the entropy stays above its initial value.
+This is the form in which the discrete laws enter Theorem "Bounded mechanical energy". -/
+theorem discrete_trajectory {Z : Type*} (E S : Z → ℝ) (z : ℕ → Z)
+    (hstep : ∀ n, E (z (n + 1)) = E (z n) ∧ S (z n) ≤ S (z (n + 1))) (n : ℕ) :
+    E (z n) = E (z 0) ∧ S (z 0) ≤ S (z n) := by
+  induction n with
+  | zero => exact ⟨rfl, le_refl _⟩
+  | succ k ih => exact ⟨(hstep k).1.trans ih.1, le_trans ih.2 (hstep k).2⟩
+
 end discrete
 
 section model

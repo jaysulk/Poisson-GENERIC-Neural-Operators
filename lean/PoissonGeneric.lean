@@ -1,9 +1,12 @@
 import PoissonGeneric.Pairing
 import PoissonGeneric.Operators
+import PoissonGeneric.ConstantPoisson
 import PoissonGeneric.Laws
 import PoissonGeneric.Casimir
 import PoissonGeneric.Friction
 import PoissonGeneric.DiscreteGradient
 import PoissonGeneric.Model
+import PoissonGeneric.Symmetry
 import PoissonGeneric.Pencil
 import PoissonGeneric.EnergyBound
+import PoissonGeneric.Representability

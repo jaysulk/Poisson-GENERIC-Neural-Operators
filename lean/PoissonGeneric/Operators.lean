@@ -110,6 +110,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [Pairing V]
 def waveOp (Dd : V →ₗ[ℝ] V) : (V × V) →ₗ[ℝ] (V × V) :=
   (Dd ∘ₗ LinearMap.snd ℝ V V).prod (-(Dd ∘ₗ LinearMap.fst ℝ V V))
 
+omit [Pairing V] in
 theorem waveOp_apply (Dd : V →ₗ[ℝ] V) (x : V × V) : waveOp Dd x = (Dd x.2, -Dd x.1) := rfl
 
 /-- The wave block is skew-adjoint when `D_d` is self-adjoint. -/

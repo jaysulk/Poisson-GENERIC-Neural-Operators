@@ -18,6 +18,9 @@ Proved here, for all `α`, `λ` and at every state `u`:
 * `liePoisson_one`: `(u D + D u) 1 = D u`, so `∫ u` is not a Casimir of the Lie–Poisson operator;
 * `liePoisson_total_derivative`, `I_liePoisson_of_primitive`, `I_liePoisson_self`: `(u D + D u) g(u)` is a total
   derivative, so the reversible flow of a pointwise energy conserves `∫ u`;
+* `pencil_one`: `L_u 1 = λ D u`, so `∫ u` is a Casimir of the pencil exactly for `λ D u = 0`;
+* `liePoisson_sq_inv`: `∫ √u` is a Casimir of the Lie–Poisson operator for `u > 0`;
+* `pencil_reversible_field`: equation (reversible-field) with a potential;
 * `pencil_eq_shift`: `α D + λ (u D + D u) = λ (ũ D + D ũ)` with `ũ = u + α / (2 λ)`;
 * `wb_jacobi`: the Jacobi identity of the bracket `[a, b] = a D b - b D a`;
 * `bracket_eq`, `bracket_sub`: for linear functionals `F_a(u) = ⟨a, u⟩`, the bracket
@@ -125,6 +128,36 @@ theorem pencil_self (α lam u : R) :
     m.pencil α lam u u = α * m.D u + 3 * lam * (u * m.D u) := by
   rw [pencil, m.liePoisson_self]
   ring
+
+/-- `L_u 1 = λ D u`.  For `λ = 0` the constant function is in the kernel of the pencil, so `∫ u`
+is a Casimir of the constant part `α D`; for `λ ≠ 0` it is not in the kernel. -/
+theorem pencil_one (α lam u : R) : m.pencil α lam u 1 = lam * m.D u := by
+  rw [pencil, m.liePoisson_one, m.D_one, mul_zero, zero_add]
+
+/-- The pencil is additive in its argument. -/
+theorem pencil_add (α lam u g h : R) :
+    m.pencil α lam u (g + h) = m.pencil α lam u g + m.pencil α lam u h := by
+  simp only [pencil, liePoisson, mul_add, map_add]
+  ring
+
+/-- **Proposition (The pencil and the dynamics it generates), part (iv).**  With
+`δE/δu = u + p`, where `p = φ'(u)`, the reversible vector field is
+`L_u (u + p) = α D u + 3 λ u D u + L_u p`, which is equation (reversible-field). -/
+theorem pencil_reversible_field (α lam u p : R) :
+    m.pencil α lam u (u + p) = α * m.D u + 3 * lam * (u * m.D u) + m.pencil α lam u p := by
+  rw [m.pencil_add, m.pencil_self]
+
+/-- `∫ √u` is a Casimir of the Lie–Poisson operator for `u > 0`: if `u = r²` with `r`
+invertible, then the gradient `r⁻¹` of `2 ∫ √u` is in the kernel of `u D + D u`. -/
+theorem liePoisson_sq_inv (r rinv : R) (h : r * rinv = 1) :
+    m.liePoisson (r * r) rinv = 0 := by
+  have hD : r * m.D rinv + m.D r * rinv = 0 := by
+    have h1 := m.leibniz r rinv
+    rw [h, m.D_one] at h1
+    exact h1.symm
+  have e : r * r * rinv = r := by linear_combination r * h
+  rw [liePoisson, e]
+  linear_combination r * hD - (m.D r) * h
 
 /-- For `λ ≠ 0` the pencil is `λ` times the Lie–Poisson operator at the shifted state
 `ũ = u + c` with `2 λ c = α` (that is, `c = α / (2 λ)`), `c` constant. -/

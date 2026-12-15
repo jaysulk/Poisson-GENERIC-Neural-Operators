@@ -9,6 +9,7 @@ The inequalities in the proof of Theorem "Bounded mechanical energy".  Write
 
 * `mech_plus_potential_le`: energy conservation, entropy production and `Ẽ ≥ 0` give
   `Q + Φ ≤ E₀ - T₀ S₀`;
+* `mech_le_of_potential_ge`: the alternative bound from a global lower bound on `φ`;
 * `potential_lower_bound`: on a grid, the pointwise quadratic lower bound
   `φ(u) ≥ -a u² - b u - c₀` gives `Φ ≥ -2 a Q - |b| √(2 Q) - c₀` (the Cauchy–Schwarz step), for a
   scalar field;
@@ -33,6 +34,14 @@ theorem mech_plus_potential_le {Q Φ S Etil E0 S0 T0 : ℝ}
     (hE : Q + Φ + T0 * S + Etil = E0) (hS : S0 ≤ S) (hT0 : 0 < T0) (hEtil : 0 ≤ Etil) :
     Q + Φ ≤ E0 - T0 * S0 := by
   have h : T0 * S0 ≤ T0 * S := mul_le_mul_of_nonneg_left hS hT0.le
+  linarith
+
+/-- The alternative bound of the theorem: a global lower bound `m₀ ≤ Φ` on the potential term
+gives `Q ≤ E₀ - T₀ S₀ - m₀`. -/
+theorem mech_le_of_potential_ge {Q Φ S Etil E0 S0 T0 m0 : ℝ}
+    (hE : Q + Φ + T0 * S + Etil = E0) (hS : S0 ≤ S) (hT0 : 0 < T0) (hEtil : 0 ≤ Etil)
+    (hm : m0 ≤ Φ) : Q ≤ E0 - T0 * S0 - m0 := by
+  have h := mech_plus_potential_le hE hS hT0 hEtil
   linarith
 
 /-- Equations (bound-scalar) and (bound-wave): if `Φ ≥ -2 a K Q - |b| √(2 K Q) - c₀` and

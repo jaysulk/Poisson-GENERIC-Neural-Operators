@@ -38,8 +38,6 @@ this is the identity when `⟨w, w⟩ = 0`, as in the paper (`𝖯 = I` where `w
 def projOff (w : F) : F →ₗ[ℝ] F where
   toFun x := x - (ip w x / ip w w) • w
   map_add' x y := by
-    change (x + y) - (ip w (x + y) / ip w w) • w
-      = (x - (ip w x / ip w w) • w) + (y - (ip w y / ip w w) • w)
     rw [ip_add_right, add_div, add_smul]
     abel
   map_smul' c x := by

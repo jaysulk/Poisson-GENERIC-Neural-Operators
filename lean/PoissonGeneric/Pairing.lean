@@ -135,7 +135,6 @@ instance prodPairing : Pairing (V × W) where
     rw [Prod.smul_fst, Prod.smul_snd, ip_smul_left, ip_smul_left]
     ring
   ip_comm x y := by
-    change ip x.1 y.1 + ip x.2 y.2 = ip y.1 x.1 + ip y.2 x.2
     rw [ip_comm x.1 y.1, ip_comm x.2 y.2]
   ip_self_nonneg x := add_nonneg (ip_self_nonneg x.1) (ip_self_nonneg x.2)
 
@@ -177,13 +176,10 @@ instance gridPairing : Pairing (ι → F) where
       exact Finset.sum_congr rfl (fun i _ => ip_smul_left c (f i) (g i))
     rw [e, mul_div_assoc]
   ip_comm f g := by
-    change (∑ i, ip (f i) (g i)) / (Fintype.card ι : ℝ)
-      = (∑ i, ip (g i) (f i)) / (Fintype.card ι : ℝ)
     have e : ∑ i, ip (f i) (g i) = ∑ i, ip (g i) (f i) :=
       Finset.sum_congr rfl (fun i _ => ip_comm (f i) (g i))
     rw [e]
   ip_self_nonneg f := by
-    change 0 ≤ (∑ i, ip (f i) (f i)) / (Fintype.card ι : ℝ)
     exact div_nonneg (Finset.sum_nonneg (fun i _ => ip_self_nonneg (f i))) (Nat.cast_nonneg _)
 
 theorem grid_ip (f g : ι → F) :

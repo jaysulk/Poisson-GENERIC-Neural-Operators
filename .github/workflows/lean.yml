@@ -61,7 +61,7 @@ jobs:
         run: |
           {
             echo "import Mathlib"
-            for f in Pairing Operators Laws Casimir Friction DiscreteGradient Model Pencil EnergyBound; do
+            for f in Pairing Operators ConstantPoisson Laws Casimir Friction DiscreteGradient Model Symmetry Pencil EnergyBound Representability; do
               grep -v '^import ' "PoissonGeneric/$f.lean"
             done
           } > All.lean
