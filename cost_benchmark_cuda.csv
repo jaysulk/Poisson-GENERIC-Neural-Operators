@@ -1,0 +1,516 @@
+device,dim,pde,nx,batch,method,ms_per_frame,ms_per_frame_per_traj,reps,n_sub,note
+cuda,1,heat,64,1,solver_rk4,3.775,3.775,140,5,float64
+cuda,1,heat,64,1,solver_exp,0.1136,0.1136,200,1,float64
+cuda,1,heat,64,1,fno,1.693,1.693,200,1,float32
+cuda,1,heat,64,1,pgphys_split,79.24,79.24,7,8,float32
+cuda,1,heat,64,1,pgphys_cached,55.11,55.11,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,64,64,solver_rk4,3.032,0.04738,161,5,float64
+cuda,1,heat,64,64,solver_exp,0.1151,0.001798,200,1,float64
+cuda,1,heat,64,64,fno,1.701,0.02658,200,1,float32
+cuda,1,heat,64,64,pgphys_split,77.81,1.216,7,8,float32
+cuda,1,heat,64,64,pgphys_cached,62.58,0.9778,8,8,"float32, symbols and projection computed once"
+cuda,1,heat,128,1,solver_rk4,10.23,10.23,47,11,float64
+cuda,1,heat,128,1,solver_exp,0.15,0.15,200,1,float64
+cuda,1,heat,128,1,fno,2.132,2.132,200,1,float32
+cuda,1,heat,128,1,pgphys_split,97.15,97.15,6,8,float32
+cuda,1,heat,128,1,pgphys_cached,78.58,78.58,7,8,"float32, symbols and projection computed once"
+cuda,1,heat,128,64,solver_rk4,6.535,0.1021,75,11,float64
+cuda,1,heat,128,64,solver_exp,0.18,0.002812,200,1,float64
+cuda,1,heat,128,64,fno,1.747,0.0273,200,1,float32
+cuda,1,heat,128,64,pgphys_split,79.78,1.247,6,8,float32
+cuda,1,heat,128,64,pgphys_cached,59.04,0.9225,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,256,1,solver_rk4,24.2,24.2,20,41,float64
+cuda,1,heat,256,1,solver_exp,0.124,0.124,200,1,float64
+cuda,1,heat,256,1,fno,1.712,1.712,200,1,float32
+cuda,1,heat,256,1,pgphys_split,85.58,85.58,6,8,float32
+cuda,1,heat,256,1,pgphys_cached,59.05,59.05,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,256,64,solver_rk4,26.32,0.4113,19,41,float64
+cuda,1,heat,256,64,solver_exp,0.1158,0.001809,200,1,float64
+cuda,1,heat,256,64,fno,1.851,0.02892,200,1,float32
+cuda,1,heat,256,64,pgphys_split,79.38,1.24,7,8,float32
+cuda,1,heat,256,64,pgphys_cached,56.42,0.8816,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,512,1,solver_rk4,94.48,94.48,9,164,"float64, scaled from 100 sub-steps"
+cuda,1,heat,512,1,solver_exp,0.115,0.115,200,1,float64
+cuda,1,heat,512,1,fno,1.735,1.735,200,1,float32
+cuda,1,heat,512,1,pgphys_split,83.37,83.37,6,8,float32
+cuda,1,heat,512,1,pgphys_cached,55.17,55.17,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,512,64,solver_rk4,142.8,2.231,6,164,"float64, scaled from 100 sub-steps"
+cuda,1,heat,512,64,solver_exp,0.1572,0.002456,200,1,float64
+cuda,1,heat,512,64,fno,2.263,0.03536,200,1,float32
+cuda,1,heat,512,64,pgphys_split,94.53,1.477,6,8,float32
+cuda,1,heat,512,64,pgphys_cached,71.01,1.11,7,8,"float32, symbols and projection computed once"
+cuda,1,heat,1024,1,solver_rk4,482.9,482.9,7,656,"float64, scaled from 100 sub-steps"
+cuda,1,heat,1024,1,solver_exp,0.1095,0.1095,200,1,float64
+cuda,1,heat,1024,1,fno,1.66,1.66,200,1,float32
+cuda,1,heat,1024,1,pgphys_split,80.01,80.01,6,8,float32
+cuda,1,heat,1024,1,pgphys_cached,59.02,59.02,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,1024,64,solver_rk4,387.8,6.059,8,656,"float64, scaled from 100 sub-steps"
+cuda,1,heat,1024,64,solver_exp,0.1166,0.001822,200,1,float64
+cuda,1,heat,1024,64,fno,2.414,0.03772,200,1,float32
+cuda,1,heat,1024,64,pgphys_split,81.95,1.28,6,8,float32
+cuda,1,heat,1024,64,pgphys_cached,61.68,0.9637,8,8,"float32, symbols and projection computed once"
+cuda,1,heat,2048,1,solver_rk4,1496.0,1496.0,9,2622,"float64, scaled from 100 sub-steps"
+cuda,1,heat,2048,1,solver_exp,0.1134,0.1134,200,1,float64
+cuda,1,heat,2048,1,fno,1.768,1.768,200,1,float32
+cuda,1,heat,2048,1,pgphys_split,77.76,77.76,7,8,float32
+cuda,1,heat,2048,1,pgphys_cached,59.7,59.7,9,8,"float32, symbols and projection computed once"
+cuda,1,heat,2048,64,solver_rk4,2029.0,31.7,6,2622,"float64, scaled from 100 sub-steps"
+cuda,1,heat,2048,64,solver_exp,0.2011,0.003142,200,1,float64
+cuda,1,heat,2048,64,fno,4.176,0.06525,120,1,float32
+cuda,1,heat,2048,64,pgphys_split,83.92,1.311,6,8,float32
+cuda,1,heat,2048,64,pgphys_cached,66.24,1.035,8,8,"float32, symbols and projection computed once"
+cuda,1,heat,4096,1,solver_rk4,8568.0,8568.0,7,10486,"float64, scaled from 100 sub-steps"
+cuda,1,heat,4096,1,solver_exp,0.2088,0.2088,200,1,float64
+cuda,1,heat,4096,1,fno,2.242,2.242,200,1,float32
+cuda,1,heat,4096,1,pgphys_split,106.0,106.0,5,8,float32
+cuda,1,heat,4096,1,pgphys_cached,66.64,66.64,7,8,"float32, symbols and projection computed once"
+cuda,1,heat,4096,64,solver_rk4,20570.0,321.4,5,10486,"float64, scaled from 100 sub-steps"
+cuda,1,heat,4096,64,solver_exp,0.4508,0.007044,200,1,float64
+cuda,1,heat,4096,64,fno,7.961,0.1244,63,1,float32
+cuda,1,heat,4096,64,pgphys_split,136.2,2.128,5,8,float32
+cuda,1,heat,4096,64,pgphys_cached,132.0,2.062,5,8,"float32, symbols and projection computed once"
+cuda,1,heat,8192,1,solver_rk4,61940.0,61940.0,5,41944,"float64, scaled from 100 sub-steps"
+cuda,1,heat,8192,1,solver_exp,0.4127,0.4127,200,1,float64
+cuda,1,heat,8192,1,fno,1.684,1.684,200,1,float32
+cuda,1,heat,8192,1,pgphys_split,79.38,79.38,7,8,float32
+cuda,1,heat,8192,1,pgphys_cached,61.74,61.74,8,8,"float32, symbols and projection computed once"
+cuda,1,heat,8192,64,solver_rk4,206200.0,3222.0,5,41944,"float64, scaled from 100 sub-steps"
+cuda,1,heat,8192,64,solver_exp,1.077,0.01683,200,1,float64
+cuda,1,heat,8192,64,fno,15.71,0.2455,32,1,float32
+cuda,1,heat,8192,64,pgphys_split,274.6,4.291,5,8,float32
+cuda,1,heat,8192,64,pgphys_cached,270.8,4.231,5,8,"float32, symbols and projection computed once"
+cuda,1,advection,64,1,solver_rk4,3.33,3.33,147,5,float64
+cuda,1,advection,64,1,solver_exp,0.1102,0.1102,200,1,float64
+cuda,1,advection,64,1,fno,1.703,1.703,200,1,float32
+cuda,1,advection,64,1,pgphys_split,78.61,78.61,7,8,float32
+cuda,1,advection,64,1,pgphys_cached,116.9,116.9,5,8,"float32, symbols and projection computed once"
+cuda,1,advection,64,64,solver_rk4,4.292,0.06706,83,5,float64
+cuda,1,advection,64,64,solver_exp,0.2362,0.003691,200,1,float64
+cuda,1,advection,64,64,fno,1.814,0.02834,200,1,float32
+cuda,1,advection,64,64,pgphys_split,89.37,1.396,6,8,float32
+cuda,1,advection,64,64,pgphys_cached,56.66,0.8853,9,8,"float32, symbols and projection computed once"
+cuda,1,advection,128,1,solver_rk4,3.535,3.535,135,5,float64
+cuda,1,advection,128,1,solver_exp,0.1038,0.1038,200,1,float64
+cuda,1,advection,128,1,fno,1.821,1.821,200,1,float32
+cuda,1,advection,128,1,pgphys_split,83.28,83.28,6,8,float32
+cuda,1,advection,128,1,pgphys_cached,60.83,60.83,8,8,"float32, symbols and projection computed once"
+cuda,1,advection,128,64,solver_rk4,3.579,0.05592,137,5,float64
+cuda,1,advection,128,64,solver_exp,0.1138,0.001778,200,1,float64
+cuda,1,advection,128,64,fno,1.911,0.02986,200,1,float32
+cuda,1,advection,128,64,pgphys_split,114.0,1.781,5,8,float32
+cuda,1,advection,128,64,pgphys_cached,75.96,1.187,7,8,"float32, symbols and projection computed once"
+cuda,1,advection,256,1,solver_rk4,6.585,6.585,76,7,float64
+cuda,1,advection,256,1,solver_exp,0.1487,0.1487,200,1,float64
+cuda,1,advection,256,1,fno,2.298,2.298,200,1,float32
+cuda,1,advection,256,1,pgphys_split,120.1,120.1,5,8,float32
+cuda,1,advection,256,1,pgphys_cached,61.25,61.25,9,8,"float32, symbols and projection computed once"
+cuda,1,advection,256,64,solver_rk4,5.082,0.07941,94,7,float64
+cuda,1,advection,256,64,solver_exp,0.1135,0.001773,200,1,float64
+cuda,1,advection,256,64,fno,1.876,0.02931,200,1,float32
+cuda,1,advection,256,64,pgphys_split,87.99,1.375,6,8,float32
+cuda,1,advection,256,64,pgphys_cached,62.98,0.9841,8,8,"float32, symbols and projection computed once"
+cuda,1,advection,512,1,solver_rk4,9.474,9.474,52,13,float64
+cuda,1,advection,512,1,solver_exp,0.1173,0.1173,200,1,float64
+cuda,1,advection,512,1,fno,1.887,1.887,200,1,float32
+cuda,1,advection,512,1,pgphys_split,88.52,88.52,6,8,float32
+cuda,1,advection,512,1,pgphys_cached,61.68,61.68,8,8,"float32, symbols and projection computed once"
+cuda,1,advection,512,64,solver_rk4,9.454,0.1477,53,13,float64
+cuda,1,advection,512,64,solver_exp,0.1125,0.001758,200,1,float64
+cuda,1,advection,512,64,fno,1.965,0.0307,200,1,float32
+cuda,1,advection,512,64,pgphys_split,90.5,1.414,6,8,float32
+cuda,1,advection,512,64,pgphys_cached,62.89,0.9827,8,8,"float32, symbols and projection computed once"
+cuda,1,advection,1024,1,solver_rk4,18.49,18.49,27,26,float64
+cuda,1,advection,1024,1,solver_exp,0.1148,0.1148,200,1,float64
+cuda,1,advection,1024,1,fno,1.872,1.872,200,1,float32
+cuda,1,advection,1024,1,pgphys_split,88.89,88.89,6,8,float32
+cuda,1,advection,1024,1,pgphys_cached,60.73,60.73,9,8,"float32, symbols and projection computed once"
+cuda,1,advection,1024,64,solver_rk4,28.5,0.4453,18,26,float64
+cuda,1,advection,1024,64,solver_exp,0.1422,0.002222,200,1,float64
+cuda,1,advection,1024,64,fno,2.696,0.04213,182,1,float32
+cuda,1,advection,1024,64,pgphys_split,109.8,1.716,5,8,float32
+cuda,1,advection,1024,64,pgphys_cached,74.54,1.165,7,8,"float32, symbols and projection computed once"
+cuda,1,advection,2048,1,solver_rk4,58.09,58.09,9,52,float64
+cuda,1,advection,2048,1,solver_exp,0.1122,0.1122,200,1,float64
+cuda,1,advection,2048,1,fno,1.854,1.854,200,1,float32
+cuda,1,advection,2048,1,pgphys_split,89.75,89.75,6,8,float32
+cuda,1,advection,2048,1,pgphys_cached,62.13,62.13,8,8,"float32, symbols and projection computed once"
+cuda,1,advection,2048,64,solver_rk4,43.4,0.6781,11,52,float64
+cuda,1,advection,2048,64,solver_exp,0.1902,0.002972,200,1,float64
+cuda,1,advection,2048,64,fno,4.175,0.06523,114,1,float32
+cuda,1,advection,2048,64,pgphys_split,88.82,1.388,6,8,float32
+cuda,1,advection,2048,64,pgphys_cached,66.73,1.043,8,8,"float32, symbols and projection computed once"
+cuda,1,advection,4096,1,solver_rk4,73.97,73.97,7,103,"float64, scaled from 100 sub-steps"
+cuda,1,advection,4096,1,solver_exp,0.1938,0.1938,200,1,float64
+cuda,1,advection,4096,1,fno,1.869,1.869,200,1,float32
+cuda,1,advection,4096,1,pgphys_split,81.31,81.31,6,8,float32
+cuda,1,advection,4096,1,pgphys_cached,59.91,59.91,9,8,"float32, symbols and projection computed once"
+cuda,1,advection,4096,64,solver_rk4,206.0,3.219,5,103,"float64, scaled from 100 sub-steps"
+cuda,1,advection,4096,64,solver_exp,0.4473,0.006989,200,1,float64
+cuda,1,advection,4096,64,fno,7.943,0.1241,63,1,float32
+cuda,1,advection,4096,64,pgphys_split,136.7,2.136,5,8,float32
+cuda,1,advection,4096,64,pgphys_cached,133.8,2.091,5,8,"float32, symbols and projection computed once"
+cuda,1,advection,8192,1,solver_rk4,303.9,303.9,5,205,"float64, scaled from 100 sub-steps"
+cuda,1,advection,8192,1,solver_exp,0.4044,0.4044,200,1,float64
+cuda,1,advection,8192,1,fno,2.213,2.213,200,1,float32
+cuda,1,advection,8192,1,pgphys_split,109.7,109.7,5,8,float32
+cuda,1,advection,8192,1,pgphys_cached,59.0,59.0,9,8,"float32, symbols and projection computed once"
+cuda,1,advection,8192,64,solver_rk4,1037.0,16.2,5,205,"float64, scaled from 100 sub-steps"
+cuda,1,advection,8192,64,solver_exp,1.061,0.01658,200,1,float64
+cuda,1,advection,8192,64,fno,15.64,0.2444,32,1,float32
+cuda,1,advection,8192,64,pgphys_split,276.6,4.322,5,8,float32
+cuda,1,advection,8192,64,pgphys_cached,273.4,4.272,5,8,"float32, symbols and projection computed once"
+cuda,1,burgers,64,1,solver_rk4,8.432,8.432,58,5,float64
+cuda,1,burgers,64,1,solver_exp,4.929,4.929,98,5,float64
+cuda,1,burgers,64,1,fno,1.859,1.859,200,1,float32
+cuda,1,burgers,64,1,pgphys_split,95.69,95.69,6,8,float32
+cuda,1,burgers,64,1,pgphys_cached,71.16,71.16,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,64,64,solver_rk4,10.71,0.1673,45,5,float64
+cuda,1,burgers,64,64,solver_exp,6.88,0.1075,71,5,float64
+cuda,1,burgers,64,64,fno,2.481,0.03877,196,1,float32
+cuda,1,burgers,64,64,pgphys_split,80.03,1.25,6,8,float32
+cuda,1,burgers,64,64,pgphys_cached,61.67,0.9636,9,8,"float32, symbols and projection computed once"
+cuda,1,burgers,128,1,solver_rk4,8.589,8.589,59,5,float64
+cuda,1,burgers,128,1,solver_exp,8.926,8.926,53,8,float64
+cuda,1,burgers,128,1,fno,1.887,1.887,200,1,float32
+cuda,1,burgers,128,1,pgphys_split,84.36,84.36,6,8,float32
+cuda,1,burgers,128,1,pgphys_cached,60.34,60.34,9,8,"float32, symbols and projection computed once"
+cuda,1,burgers,128,64,solver_rk4,7.785,0.1216,63,5,float64
+cuda,1,burgers,128,64,solver_exp,10.79,0.1686,45,10,float64
+cuda,1,burgers,128,64,fno,1.885,0.02945,200,1,float32
+cuda,1,burgers,128,64,pgphys_split,90.11,1.408,6,8,float32
+cuda,1,burgers,128,64,pgphys_cached,56.86,0.8884,9,8,"float32, symbols and projection computed once"
+cuda,1,burgers,256,1,solver_rk4,27.87,27.87,18,17,float64
+cuda,1,burgers,256,1,solver_exp,11.75,11.75,43,11,float64
+cuda,1,burgers,256,1,fno,1.856,1.856,200,1,float32
+cuda,1,burgers,256,1,pgphys_split,85.98,85.98,6,8,float32
+cuda,1,burgers,256,1,pgphys_cached,61.83,61.83,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,256,64,solver_rk4,27.88,0.4356,17,17,float64
+cuda,1,burgers,256,64,solver_exp,27.25,0.4258,18,19,float64
+cuda,1,burgers,256,64,fno,2.338,0.03653,200,1,float32
+cuda,1,burgers,256,64,pgphys_split,98.53,1.54,6,8,float32
+cuda,1,burgers,256,64,pgphys_cached,81.94,1.28,7,8,"float32, symbols and projection computed once"
+cuda,1,burgers,512,1,solver_rk4,111.6,111.6,5,66,float64
+cuda,1,burgers,512,1,solver_exp,24.46,24.46,20,24,float64
+cuda,1,burgers,512,1,fno,1.817,1.817,200,1,float32
+cuda,1,burgers,512,1,pgphys_split,85.72,85.72,6,8,float32
+cuda,1,burgers,512,1,pgphys_cached,60.2,60.2,9,8,"float32, symbols and projection computed once"
+cuda,1,burgers,512,64,solver_rk4,116.8,1.825,5,66,float64
+cuda,1,burgers,512,64,solver_exp,36.58,0.5716,14,35,float64
+cuda,1,burgers,512,64,fno,1.926,0.03009,200,1,float32
+cuda,1,burgers,512,64,pgphys_split,87.4,1.366,6,8,float32
+cuda,1,burgers,512,64,pgphys_cached,63.04,0.985,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,1024,1,solver_rk4,442.7,442.7,5,263,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,1024,1,solver_exp,40.6,40.6,13,42,float64
+cuda,1,burgers,1024,1,fno,1.795,1.795,200,1,float32
+cuda,1,burgers,1024,1,pgphys_split,81.87,81.87,7,8,float32
+cuda,1,burgers,1024,1,pgphys_cached,62.8,62.8,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,1024,64,solver_rk4,433.9,6.78,5,263,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,1024,64,solver_exp,122.5,1.914,5,83,float64
+cuda,1,burgers,1024,64,fno,2.735,0.04273,180,1,float32
+cuda,1,burgers,1024,64,pgphys_split,102.7,1.605,5,8,float32
+cuda,1,burgers,1024,64,pgphys_cached,85.68,1.339,6,8,"float32, symbols and projection computed once"
+cuda,1,burgers,2048,1,solver_rk4,1753.0,1753.0,5,1049,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,2048,1,solver_exp,86.4,86.4,6,84,float64
+cuda,1,burgers,2048,1,fno,1.849,1.849,200,1,float32
+cuda,1,burgers,2048,1,pgphys_split,88.43,88.43,6,8,float32
+cuda,1,burgers,2048,1,pgphys_cached,62.45,62.45,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,2048,64,solver_rk4,2309.0,36.08,5,1049,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,2048,64,solver_exp,224.7,3.511,5,151,float64
+cuda,1,burgers,2048,64,fno,4.179,0.0653,120,1,float32
+cuda,1,burgers,2048,64,pgphys_split,90.53,1.415,6,8,float32
+cuda,1,burgers,2048,64,pgphys_cached,67.49,1.055,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,4096,1,solver_rk4,8384.0,8384.0,5,4195,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,4096,1,solver_exp,182.1,182.1,5,171,float64
+cuda,1,burgers,4096,1,fno,2.253,2.253,200,1,float32
+cuda,1,burgers,4096,1,pgphys_split,101.4,101.4,5,8,float32
+cuda,1,burgers,4096,1,pgphys_cached,65.84,65.84,8,8,"float32, symbols and projection computed once"
+cuda,1,burgers,4096,64,solver_rk4,23740.0,370.9,5,4195,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,4096,64,solver_exp,1020.0,15.94,5,267,float64
+cuda,1,burgers,4096,64,fno,7.923,0.1238,64,1,float32
+cuda,1,burgers,4096,64,pgphys_split,145.0,2.266,5,8,float32
+cuda,1,burgers,4096,64,pgphys_cached,136.3,2.13,5,8,"float32, symbols and projection computed once"
+cuda,1,burgers,8192,1,solver_rk4,73440.0,73440.0,5,16778,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,8192,1,solver_exp,865.3,865.3,5,384,float64
+cuda,1,burgers,8192,1,fno,1.847,1.847,200,1,float32
+cuda,1,burgers,8192,1,pgphys_split,85.89,85.89,6,8,float32
+cuda,1,burgers,8192,1,pgphys_cached,59.88,59.88,9,8,"float32, symbols and projection computed once"
+cuda,1,burgers,8192,64,solver_rk4,236400.0,3694.0,5,16778,"float64, scaled from 100 sub-steps"
+cuda,1,burgers,8192,64,solver_exp,4647.0,72.61,5,514,float64
+cuda,1,burgers,8192,64,fno,15.61,0.2439,33,1,float32
+cuda,1,burgers,8192,64,pgphys_split,282.2,4.409,5,8,float32
+cuda,1,burgers,8192,64,pgphys_cached,277.8,4.341,5,8,"float32, symbols and projection computed once"
+cuda,1,wave,64,1,solver_rk4,5.778,5.778,81,5,float64
+cuda,1,wave,64,1,solver_exp,0.3271,0.3271,200,1,float64
+cuda,1,wave,64,1,fno,2.074,2.074,200,1,float32
+cuda,1,wave,64,1,pgphys_split,124.2,124.2,5,8,float32
+cuda,1,wave,64,1,pgphys_cached,91.32,91.32,6,8,"float32, symbols and projection computed once"
+cuda,1,wave,64,64,solver_rk4,4.526,0.07072,110,5,float64
+cuda,1,wave,64,64,solver_exp,0.3044,0.004756,200,1,float64
+cuda,1,wave,64,64,fno,1.835,0.02867,200,1,float32
+cuda,1,wave,64,64,pgphys_split,102.2,1.597,5,8,float32
+cuda,1,wave,64,64,pgphys_cached,75.0,1.172,7,8,"float32, symbols and projection computed once"
+cuda,1,wave,128,1,solver_rk4,4.702,4.702,103,5,float64
+cuda,1,wave,128,1,solver_exp,0.2522,0.2522,200,1,float64
+cuda,1,wave,128,1,fno,1.736,1.736,200,1,float32
+cuda,1,wave,128,1,pgphys_split,107.0,107.0,5,8,float32
+cuda,1,wave,128,1,pgphys_cached,67.37,67.37,8,8,"float32, symbols and projection computed once"
+cuda,1,wave,128,64,solver_rk4,4.62,0.07219,107,5,float64
+cuda,1,wave,128,64,solver_exp,0.4124,0.006444,200,1,float64
+cuda,1,wave,128,64,fno,1.831,0.02861,200,1,float32
+cuda,1,wave,128,64,pgphys_split,104.7,1.636,5,8,float32
+cuda,1,wave,128,64,pgphys_cached,75.25,1.176,7,8,"float32, symbols and projection computed once"
+cuda,1,wave,256,1,solver_rk4,5.921,5.921,84,7,float64
+cuda,1,wave,256,1,solver_exp,0.2713,0.2713,200,1,float64
+cuda,1,wave,256,1,fno,1.813,1.813,200,1,float32
+cuda,1,wave,256,1,pgphys_split,100.6,100.6,5,8,float32
+cuda,1,wave,256,1,pgphys_cached,69.24,69.24,8,8,"float32, symbols and projection computed once"
+cuda,1,wave,256,64,solver_rk4,7.094,0.1108,56,7,float64
+cuda,1,wave,256,64,solver_exp,0.6511,0.01017,200,1,float64
+cuda,1,wave,256,64,fno,2.394,0.03741,200,1,float32
+cuda,1,wave,256,64,pgphys_split,127.5,1.992,5,8,float32
+cuda,1,wave,256,64,pgphys_cached,94.89,1.483,6,8,"float32, symbols and projection computed once"
+cuda,1,wave,512,1,solver_rk4,15.04,15.04,33,13,float64
+cuda,1,wave,512,1,solver_exp,0.5197,0.5197,200,1,float64
+cuda,1,wave,512,1,fno,1.779,1.779,200,1,float32
+cuda,1,wave,512,1,pgphys_split,103.3,103.3,5,8,float32
+cuda,1,wave,512,1,pgphys_cached,69.71,69.71,8,8,"float32, symbols and projection computed once"
+cuda,1,wave,512,64,solver_rk4,11.59,0.1811,42,13,float64
+cuda,1,wave,512,64,solver_exp,0.7097,0.01109,200,1,float64
+cuda,1,wave,512,64,fno,1.958,0.03059,200,1,float32
+cuda,1,wave,512,64,pgphys_split,111.2,1.738,5,8,float32
+cuda,1,wave,512,64,pgphys_cached,74.36,1.162,7,8,"float32, symbols and projection computed once"
+cuda,1,wave,1024,1,solver_rk4,24.35,24.35,21,26,float64
+cuda,1,wave,1024,1,solver_exp,0.3626,0.3626,200,1,float64
+cuda,1,wave,1024,1,fno,1.859,1.859,200,1,float32
+cuda,1,wave,1024,1,pgphys_split,105.6,105.6,5,8,float32
+cuda,1,wave,1024,1,pgphys_cached,75.21,75.21,7,8,"float32, symbols and projection computed once"
+cuda,1,wave,1024,64,solver_rk4,23.98,0.3747,21,26,float64
+cuda,1,wave,1024,64,solver_exp,0.941,0.0147,200,1,float64
+cuda,1,wave,1024,64,fno,2.437,0.03808,200,1,float32
+cuda,1,wave,1024,64,pgphys_split,115.4,1.803,5,8,float32
+cuda,1,wave,1024,64,pgphys_cached,78.33,1.224,7,8,"float32, symbols and projection computed once"
+cuda,1,wave,2048,1,solver_rk4,61.49,61.49,8,52,float64
+cuda,1,wave,2048,1,solver_exp,0.4055,0.4055,200,1,float64
+cuda,1,wave,2048,1,fno,2.289,2.289,200,1,float32
+cuda,1,wave,2048,1,pgphys_split,129.1,129.1,5,8,float32
+cuda,1,wave,2048,1,pgphys_cached,107.2,107.2,5,8,"float32, symbols and projection computed once"
+cuda,1,wave,2048,64,solver_rk4,53.84,0.8413,9,52,float64
+cuda,1,wave,2048,64,solver_exp,1.646,0.02572,200,1,float64
+cuda,1,wave,2048,64,fno,4.202,0.06566,119,1,float32
+cuda,1,wave,2048,64,pgphys_split,138.0,2.156,5,8,float32
+cuda,1,wave,2048,64,pgphys_cached,100.9,1.577,5,8,"float32, symbols and projection computed once"
+cuda,1,wave,4096,1,solver_rk4,89.68,89.68,6,103,"float64, scaled from 100 sub-steps"
+cuda,1,wave,4096,1,solver_exp,0.3798,0.3798,200,1,float64
+cuda,1,wave,4096,1,fno,1.898,1.898,200,1,float32
+cuda,1,wave,4096,1,pgphys_split,108.0,108.0,5,8,float32
+cuda,1,wave,4096,1,pgphys_cached,68.81,68.81,8,8,"float32, symbols and projection computed once"
+cuda,1,wave,4096,64,solver_rk4,281.1,4.392,5,103,"float64, scaled from 100 sub-steps"
+cuda,1,wave,4096,64,solver_exp,3.388,0.05294,148,1,float64
+cuda,1,wave,4096,64,fno,7.996,0.1249,63,1,float32
+cuda,1,wave,4096,64,pgphys_split,206.0,3.219,5,8,float32
+cuda,1,wave,4096,64,pgphys_cached,192.3,3.005,5,8,"float32, symbols and projection computed once"
+cuda,1,wave,8192,1,solver_rk4,308.6,308.6,5,205,"float64, scaled from 100 sub-steps"
+cuda,1,wave,8192,1,solver_exp,0.6014,0.6014,200,1,float64
+cuda,1,wave,8192,1,fno,1.762,1.762,200,1,float32
+cuda,1,wave,8192,1,pgphys_split,112.4,112.4,5,8,float32
+cuda,1,wave,8192,1,pgphys_cached,75.71,75.71,7,8,"float32, symbols and projection computed once"
+cuda,1,wave,8192,64,solver_rk4,1293.0,20.2,5,205,"float64, scaled from 100 sub-steps"
+cuda,1,wave,8192,64,solver_exp,6.946,0.1085,72,1,float64
+cuda,1,wave,8192,64,fno,15.71,0.2455,32,1,float32
+cuda,1,wave,8192,64,pgphys_split,386.0,6.031,5,8,float32
+cuda,1,wave,8192,64,pgphys_cached,375.7,5.87,5,8,"float32, symbols and projection computed once"
+cuda,2,heat,32,1,solver_rk4,4.742,4.742,100,5,float64
+cuda,2,heat,32,1,solver_exp,0.2058,0.2058,200,1,float64
+cuda,2,heat,32,1,fno,2.943,2.943,155,1,float32
+cuda,2,heat,32,1,pgphys_split,93.56,93.56,6,8,float32
+cuda,2,heat,32,1,pgphys_cached,62.9,62.9,8,8,"float32, symbols and projection computed once"
+cuda,2,heat,32,16,solver_rk4,3.416,0.2135,142,5,float64
+cuda,2,heat,32,16,solver_exp,0.1241,0.007756,200,1,float64
+cuda,2,heat,32,16,fno,2.932,0.1832,166,1,float32
+cuda,2,heat,32,16,pgphys_split,97.99,6.124,6,8,float32
+cuda,2,heat,32,16,pgphys_cached,60.61,3.788,9,8,"float32, symbols and projection computed once"
+cuda,2,heat,64,1,solver_rk4,3.895,3.895,126,6,float64
+cuda,2,heat,64,1,solver_exp,0.1181,0.1181,200,1,float64
+cuda,2,heat,64,1,fno,3.165,3.165,154,1,float32
+cuda,2,heat,64,1,pgphys_split,95.98,95.98,6,8,float32
+cuda,2,heat,64,1,pgphys_cached,63.59,63.59,8,8,"float32, symbols and projection computed once"
+cuda,2,heat,64,16,solver_rk4,3.864,0.2415,124,6,float64
+cuda,2,heat,64,16,solver_exp,0.1253,0.007831,200,1,float64
+cuda,2,heat,64,16,fno,3.502,0.2189,138,1,float32
+cuda,2,heat,64,16,pgphys_split,97.18,6.074,5,8,float32
+cuda,2,heat,64,16,pgphys_cached,60.57,3.786,9,8,"float32, symbols and projection computed once"
+cuda,2,heat,128,1,solver_rk4,14.27,14.27,34,21,float64
+cuda,2,heat,128,1,solver_exp,0.1216,0.1216,200,1,float64
+cuda,2,heat,128,1,fno,4.129,4.129,119,1,float32
+cuda,2,heat,128,1,pgphys_split,118.5,118.5,5,8,float32
+cuda,2,heat,128,1,pgphys_cached,73.56,73.56,7,8,"float32, symbols and projection computed once"
+cuda,2,heat,128,16,solver_rk4,43.68,2.73,11,21,float64
+cuda,2,heat,128,16,solver_exp,0.5019,0.03137,200,1,float64
+cuda,2,heat,128,16,fno,10.9,0.6813,46,1,float32
+cuda,2,heat,128,16,pgphys_split,192.2,12.01,5,8,float32
+cuda,2,heat,128,16,pgphys_cached,181.8,11.36,5,8,"float32, symbols and projection computed once"
+cuda,2,heat,256,1,solver_rk4,54.91,54.91,9,82,float64
+cuda,2,heat,256,1,solver_exp,0.154,0.154,200,1,float64
+cuda,2,heat,256,1,fno,3.367,3.367,146,1,float32
+cuda,2,heat,256,1,pgphys_split,95.08,95.08,6,8,float32
+cuda,2,heat,256,1,pgphys_cached,58.9,58.9,9,8,"float32, symbols and projection computed once"
+cuda,2,heat,256,16,solver_rk4,719.6,44.98,5,82,float64
+cuda,2,heat,256,16,solver_exp,1.808,0.113,200,1,float64
+cuda,2,heat,256,16,fno,41.36,2.585,13,1,float32
+cuda,2,heat,256,16,pgphys_split,810.5,50.66,5,8,float32
+cuda,2,heat,256,16,pgphys_cached,795.1,49.69,5,8,"float32, symbols and projection computed once"
+cuda,2,heat,512,1,solver_rk4,837.8,837.8,5,328,"float64, scaled from 100 sub-steps"
+cuda,2,heat,512,1,solver_exp,0.5802,0.5802,200,1,float64
+cuda,2,heat,512,1,fno,10.84,10.84,47,1,float32
+cuda,2,heat,512,1,pgphys_split,257.4,257.4,5,8,float32
+cuda,2,heat,512,1,pgphys_cached,212.1,212.1,5,8,"float32, symbols and projection computed once"
+cuda,2,heat,512,16,solver_rk4,12790.0,799.4,5,328,"float64, scaled from 100 sub-steps"
+cuda,2,heat,512,16,solver_exp,8.103,0.5064,62,1,float64
+cuda,2,heat,512,16,fno,164.4,10.28,5,1,float32
+cuda,2,heat,512,16,pgphys_split,3383.0,211.4,5,8,float32
+cuda,2,heat,512,16,pgphys_cached,3369.0,210.6,5,8,"float32, symbols and projection computed once"
+cuda,2,advection,32,1,solver_rk4,6.503,6.503,75,5,float64
+cuda,2,advection,32,1,solver_exp,0.1218,0.1218,200,1,float64
+cuda,2,advection,32,1,fno,3.438,3.438,128,1,float32
+cuda,2,advection,32,1,pgphys_split,119.9,119.9,5,8,float32
+cuda,2,advection,32,1,pgphys_cached,71.77,71.77,7,8,"float32, symbols and projection computed once"
+cuda,2,advection,32,16,solver_rk4,8.8,0.55,55,5,float64
+cuda,2,advection,32,16,solver_exp,0.1825,0.01141,200,1,float64
+cuda,2,advection,32,16,fno,4.487,0.2804,111,1,float32
+cuda,2,advection,32,16,pgphys_split,94.93,5.933,6,8,float32
+cuda,2,advection,32,16,pgphys_cached,60.28,3.768,9,8,"float32, symbols and projection computed once"
+cuda,2,advection,64,1,solver_rk4,6.538,6.538,74,5,float64
+cuda,2,advection,64,1,solver_exp,0.1219,0.1219,200,1,float64
+cuda,2,advection,64,1,fno,3.149,3.149,156,1,float32
+cuda,2,advection,64,1,pgphys_split,107.3,107.3,5,8,float32
+cuda,2,advection,64,1,pgphys_cached,64.58,64.58,8,8,"float32, symbols and projection computed once"
+cuda,2,advection,64,16,solver_rk4,6.288,0.393,71,5,float64
+cuda,2,advection,64,16,solver_exp,0.1256,0.00785,200,1,float64
+cuda,2,advection,64,16,fno,3.349,0.2093,146,1,float32
+cuda,2,advection,64,16,pgphys_split,95.95,5.997,6,8,float32
+cuda,2,advection,64,16,pgphys_cached,59.64,3.728,9,8,"float32, symbols and projection computed once"
+cuda,2,advection,128,1,solver_rk4,8.854,8.854,54,7,float64
+cuda,2,advection,128,1,solver_exp,0.1191,0.1191,200,1,float64
+cuda,2,advection,128,1,fno,2.977,2.977,166,1,float32
+cuda,2,advection,128,1,pgphys_split,99.48,99.48,6,8,float32
+cuda,2,advection,128,1,pgphys_cached,63.26,63.26,8,8,"float32, symbols and projection computed once"
+cuda,2,advection,128,16,solver_rk4,28.39,1.774,17,7,float64
+cuda,2,advection,128,16,solver_exp,0.4666,0.02916,200,1,float64
+cuda,2,advection,128,16,fno,10.8,0.675,47,1,float32
+cuda,2,advection,128,16,pgphys_split,196.6,12.29,5,8,float32
+cuda,2,advection,128,16,pgphys_cached,180.3,11.27,5,8,"float32, symbols and projection computed once"
+cuda,2,advection,256,1,solver_rk4,16.39,16.39,28,13,float64
+cuda,2,advection,256,1,solver_exp,0.1499,0.1499,200,1,float64
+cuda,2,advection,256,1,fno,3.479,3.479,143,1,float32
+cuda,2,advection,256,1,pgphys_split,95.71,95.71,6,8,float32
+cuda,2,advection,256,1,pgphys_cached,66.25,66.25,8,8,"float32, symbols and projection computed once"
+cuda,2,advection,256,16,solver_rk4,216.9,13.56,5,13,float64
+cuda,2,advection,256,16,solver_exp,1.794,0.1121,200,1,float64
+cuda,2,advection,256,16,fno,41.2,2.575,13,1,float32
+cuda,2,advection,256,16,pgphys_split,803.4,50.21,5,8,float32
+cuda,2,advection,256,16,pgphys_cached,796.7,49.79,5,8,"float32, symbols and projection computed once"
+cuda,2,advection,512,1,solver_rk4,132.5,132.5,5,26,float64
+cuda,2,advection,512,1,solver_exp,0.5776,0.5776,200,1,float64
+cuda,2,advection,512,1,fno,10.81,10.81,47,1,float32
+cuda,2,advection,512,1,pgphys_split,251.5,251.5,5,8,float32
+cuda,2,advection,512,1,pgphys_cached,212.9,212.9,5,8,"float32, symbols and projection computed once"
+cuda,2,advection,512,16,solver_rk4,1979.0,123.7,5,26,float64
+cuda,2,advection,512,16,solver_exp,8.258,0.5161,61,1,float64
+cuda,2,advection,512,16,fno,164.3,10.27,5,1,float32
+cuda,2,advection,512,16,pgphys_split,3401.0,212.6,5,8,float32
+cuda,2,advection,512,16,pgphys_cached,3369.0,210.6,5,8,"float32, symbols and projection computed once"
+cuda,2,burgers,32,1,solver_rk4,11.68,11.68,42,5,float64
+cuda,2,burgers,32,1,solver_exp,6.904,6.904,72,6,float64
+cuda,2,burgers,32,1,fno,3.134,3.134,155,1,float32
+cuda,2,burgers,32,1,pgphys_split,95.11,95.11,6,8,float32
+cuda,2,burgers,32,1,pgphys_cached,60.1,60.1,9,8,"float32, symbols and projection computed once"
+cuda,2,burgers,32,16,solver_rk4,10.63,0.6644,46,5,float64
+cuda,2,burgers,32,16,solver_exp,6.695,0.4184,74,6,float64
+cuda,2,burgers,32,16,fno,3.218,0.2011,152,1,float32
+cuda,2,burgers,32,16,pgphys_split,96.42,6.026,6,8,float32
+cuda,2,burgers,32,16,pgphys_cached,58.43,3.652,9,8,"float32, symbols and projection computed once"
+cuda,2,burgers,64,1,solver_rk4,12.52,12.52,36,5,float64
+cuda,2,burgers,64,1,solver_exp,12.41,12.41,40,9,float64
+cuda,2,burgers,64,1,fno,3.818,3.818,126,1,float32
+cuda,2,burgers,64,1,pgphys_split,127.3,127.3,5,8,float32
+cuda,2,burgers,64,1,pgphys_cached,89.22,89.22,6,8,"float32, symbols and projection computed once"
+cuda,2,burgers,64,16,solver_rk4,11.64,0.7275,37,5,float64
+cuda,2,burgers,64,16,solver_exp,12.78,0.7987,39,12,float64
+cuda,2,burgers,64,16,fno,3.392,0.212,144,1,float32
+cuda,2,burgers,64,16,pgphys_split,96.54,6.034,6,8,float32
+cuda,2,burgers,64,16,pgphys_cached,60.91,3.807,9,8,"float32, symbols and projection computed once"
+cuda,2,burgers,128,1,solver_rk4,21.53,21.53,23,9,float64
+cuda,2,burgers,128,1,solver_exp,21.86,21.86,23,19,float64
+cuda,2,burgers,128,1,fno,3.227,3.227,149,1,float32
+cuda,2,burgers,128,1,pgphys_split,105.1,105.1,5,8,float32
+cuda,2,burgers,128,1,pgphys_cached,64.79,64.79,8,8,"float32, symbols and projection computed once"
+cuda,2,burgers,128,16,solver_rk4,70.31,4.394,7,9,float64
+cuda,2,burgers,128,16,solver_exp,90.56,5.66,6,23,float64
+cuda,2,burgers,128,16,fno,10.8,0.675,47,1,float32
+cuda,2,burgers,128,16,pgphys_split,192.1,12.01,5,8,float32
+cuda,2,burgers,128,16,pgphys_cached,179.8,11.24,5,8,"float32, symbols and projection computed once"
+cuda,2,burgers,256,1,solver_rk4,102.9,102.9,5,33,float64
+cuda,2,burgers,256,1,solver_exp,55.36,55.36,10,37,float64
+cuda,2,burgers,256,1,fno,4.197,4.197,117,1,float32
+cuda,2,burgers,256,1,pgphys_split,153.5,153.5,5,8,float32
+cuda,2,burgers,256,1,pgphys_cached,66.51,66.51,8,8,"float32, symbols and projection computed once"
+cuda,2,burgers,256,16,solver_rk4,1058.0,66.12,5,33,float64
+cuda,2,burgers,256,16,solver_exp,742.8,46.42,5,46,float64
+cuda,2,burgers,256,16,fno,41.28,2.58,13,1,float32
+cuda,2,burgers,256,16,pgphys_split,806.9,50.43,5,8,float32
+cuda,2,burgers,256,16,pgphys_cached,792.1,49.51,5,8,"float32, symbols and projection computed once"
+cuda,2,burgers,512,1,solver_rk4,1274.0,1274.0,5,132,"float64, scaled from 100 sub-steps"
+cuda,2,burgers,512,1,solver_exp,458.1,458.1,5,97,float64
+cuda,2,burgers,512,1,fno,10.8,10.8,47,1,float32
+cuda,2,burgers,512,1,pgphys_split,251.5,251.5,5,8,float32
+cuda,2,burgers,512,1,pgphys_cached,211.6,211.6,5,8,"float32, symbols and projection computed once"
+cuda,2,burgers,512,16,solver_rk4,19150.0,1197.0,2,132,"float64, scaled from 100 sub-steps"
+cuda,2,burgers,512,16,solver_exp,6991.0,436.9,3,98,float64
+cuda,2,burgers,512,16,fno,164.4,10.28,5,1,float32
+cuda,2,burgers,512,16,pgphys_split,3401.0,212.6,5,8,float32
+cuda,2,burgers,512,16,pgphys_cached,3374.0,210.9,5,8,"float32, symbols and projection computed once"
+cuda,2,wave,32,1,solver_rk4,4.766,4.766,89,5,float64
+cuda,2,wave,32,1,solver_exp,0.2744,0.2744,200,1,float64
+cuda,2,wave,32,1,fno,2.818,2.818,176,1,float32
+cuda,2,wave,32,1,pgphys_split,139.8,139.8,5,8,float32
+cuda,2,wave,32,1,pgphys_cached,73.67,73.67,7,8,"float32, symbols and projection computed once"
+cuda,2,wave,32,16,solver_rk4,5.097,0.3186,95,5,float64
+cuda,2,wave,32,16,solver_exp,0.6588,0.04118,200,1,float64
+cuda,2,wave,32,16,fno,2.947,0.1842,164,1,float32
+cuda,2,wave,32,16,pgphys_split,148.1,9.256,5,8,float32
+cuda,2,wave,32,16,pgphys_cached,79.93,4.996,7,8,"float32, symbols and projection computed once"
+cuda,2,wave,64,1,solver_rk4,5.017,5.017,100,5,float64
+cuda,2,wave,64,1,solver_exp,0.3012,0.3012,200,1,float64
+cuda,2,wave,64,1,fno,3.213,3.213,150,1,float32
+cuda,2,wave,64,1,pgphys_split,135.2,135.2,5,8,float32
+cuda,2,wave,64,1,pgphys_cached,77.19,77.19,7,8,"float32, symbols and projection computed once"
+cuda,2,wave,64,16,solver_rk4,4.606,0.2879,101,5,float64
+cuda,2,wave,64,16,solver_exp,1.477,0.09231,200,1,float64
+cuda,2,wave,64,16,fno,3.448,0.2155,143,1,float32
+cuda,2,wave,64,16,pgphys_split,200.0,12.5,5,8,float32
+cuda,2,wave,64,16,pgphys_cached,109.2,6.825,5,8,"float32, symbols and projection computed once"
+cuda,2,wave,128,1,solver_rk4,8.028,8.028,58,7,float64
+cuda,2,wave,128,1,solver_exp,0.5761,0.5761,200,1,float64
+cuda,2,wave,128,1,fno,4.342,4.342,110,1,float32
+cuda,2,wave,128,1,pgphys_split,149.7,149.7,5,8,float32
+cuda,2,wave,128,1,pgphys_cached,78.57,78.57,7,8,"float32, symbols and projection computed once"
+cuda,2,wave,128,16,solver_rk4,19.64,1.228,25,7,float64
+cuda,2,wave,128,16,solver_exp,5.759,0.3599,87,1,float64
+cuda,2,wave,128,16,fno,10.84,0.6775,47,1,float32
+cuda,2,wave,128,16,pgphys_split,323.3,20.21,5,8,float32
+cuda,2,wave,128,16,pgphys_cached,279.9,17.49,5,8,"float32, symbols and projection computed once"
+cuda,2,wave,256,1,solver_rk4,12.07,12.07,42,13,float64
+cuda,2,wave,256,1,solver_exp,1.498,1.498,200,1,float64
+cuda,2,wave,256,1,fno,3.545,3.545,141,1,float32
+cuda,2,wave,256,1,pgphys_split,180.6,180.6,5,8,float32
+cuda,2,wave,256,1,pgphys_cached,118.3,118.3,5,8,"float32, symbols and projection computed once"
+cuda,2,wave,256,16,solver_rk4,147.0,9.188,5,13,float64
+cuda,2,wave,256,16,solver_exp,23.17,1.448,22,1,float64
+cuda,2,wave,256,16,fno,41.57,2.598,13,1,float32
+cuda,2,wave,256,16,pgphys_split,1355.0,84.69,5,8,float32
+cuda,2,wave,256,16,pgphys_cached,1314.0,82.12,5,8,"float32, symbols and projection computed once"
+cuda,2,wave,512,1,solver_rk4,84.87,84.87,6,26,float64
+cuda,2,wave,512,1,solver_exp,6.052,6.052,83,1,float64
+cuda,2,wave,512,1,fno,10.82,10.82,47,1,float32
+cuda,2,wave,512,1,pgphys_split,464.6,464.6,5,8,float32
+cuda,2,wave,512,1,pgphys_cached,366.0,366.0,5,8,"float32, symbols and projection computed once"
